@@ -16,7 +16,7 @@ export default function ProductList() {
   const [sortBy, setSortBy] = useState('default'); // default, price-asc, price-desc
 
   useEffect(() => {
-    fetch('http://localhost:8082/api/products')
+    fetch('/api/products')
       .then((res) => res.json())
       .then((data) => {
         setList(data.data || []);

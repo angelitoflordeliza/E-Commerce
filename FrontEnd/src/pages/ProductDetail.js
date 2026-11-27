@@ -8,7 +8,6 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import LoginModal from '../components/LoginModal';
 import axios from 'axios';
-import API_BASE from '../config/api';
 import '../styles/style.css';
 
 const ProductDetail = () => {
@@ -28,7 +27,7 @@ const ProductDetail = () => {
 
   useEffect(() => {
     if (!product) {
-      axios.get(`http://localhost:8082/api/products/${id}`)
+      axios.get(`/api/products/${id}`)
         .then(res => {
           const prod = res.data?.data || res.data || null;
           setProduct(prod);
@@ -36,7 +35,7 @@ const ProductDetail = () => {
         .catch(err => console.error(err));
     }
 
-    axios.get(`http://localhost:8082/api/products`)
+    axios.get(`/api/products`)
       .then(res => {
         const productsArray = Array.isArray(res.data)
           ? res.data
